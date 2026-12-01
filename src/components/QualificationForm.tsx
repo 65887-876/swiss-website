@@ -39,8 +39,8 @@ export type LeadPayload = {
   message: string;
 };
 
-const fieldClass =
-  "w-full appearance-none rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-3 text-sm text-ink outline-none transition focus:border-gold-rich";
+const inputClass =
+  "w-full rounded-xl border border-brand-surface bg-brand-light px-4 py-3 text-sm text-brand-text outline-none transition focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20";
 
 export function QualificationForm() {
   const router = useRouter();
@@ -84,7 +84,7 @@ export function QualificationForm() {
 
     if (payload.revenue === "Moins de CHF 500'000") {
       setError(
-        "Ce programme s'adresse aux entreprises avec un chiffre d'affaires d'au moins CHF 500'000. Contactez-nous si vous souhaitez être orienté vers une autre offre.",
+        "Ce programme s'adresse aux entreprises avec un chiffre d'affaires d'au moins CHF 500'000.",
       );
       setLoading(false);
       return;
@@ -106,35 +106,35 @@ export function QualificationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Prénom *" htmlFor="firstName">
-          <input id="firstName" name="firstName" required className={fieldClass} placeholder="Jean" />
+          <input id="firstName" name="firstName" required className={inputClass} />
         </FormField>
         <FormField label="Nom *" htmlFor="lastName">
-          <input id="lastName" name="lastName" required className={fieldClass} placeholder="Dupont" />
+          <input id="lastName" name="lastName" required className={inputClass} />
         </FormField>
       </div>
 
-      <FormField label="E-mail professionnel *" htmlFor="email">
-        <input id="email" name="email" type="email" required className={fieldClass} placeholder="vous@entreprise.ch" />
+      <FormField label="E-mail *" htmlFor="email">
+        <input id="email" name="email" type="email" required className={inputClass} />
       </FormField>
 
       <FormField label="Téléphone" htmlFor="phone">
-        <input id="phone" name="phone" type="tel" className={fieldClass} placeholder="+41 79 000 00 00" />
+        <input id="phone" name="phone" type="tel" className={inputClass} />
       </FormField>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Entreprise *" htmlFor="company">
-          <input id="company" name="company" required className={fieldClass} placeholder="Raison sociale" />
+          <input id="company" name="company" required className={inputClass} />
         </FormField>
         <FormField label="Fonction" htmlFor="role">
-          <input id="role" name="role" className={fieldClass} placeholder="CEO, gérant…" />
+          <input id="role" name="role" className={inputClass} />
         </FormField>
       </div>
 
       <FormField label="Chiffre d'affaires *" htmlFor="revenue">
-        <select id="revenue" name="revenue" required defaultValue="" className={fieldClass}>
+        <select id="revenue" name="revenue" required defaultValue="" className={inputClass}>
           <option value="" disabled>
             Sélectionner
           </option>
@@ -147,7 +147,7 @@ export function QualificationForm() {
       </FormField>
 
       <FormField label="Enjeu principal *" htmlFor="challenge">
-        <select id="challenge" name="challenge" required defaultValue="" className={fieldClass}>
+        <select id="challenge" name="challenge" required defaultValue="" className={inputClass}>
           <option value="" disabled>
             Sélectionner
           </option>
@@ -160,7 +160,7 @@ export function QualificationForm() {
       </FormField>
 
       <FormField label="Stade de réflexion *" htmlFor="stage">
-        <select id="stage" name="stage" required defaultValue="" className={fieldClass}>
+        <select id="stage" name="stage" required defaultValue="" className={inputClass}>
           <option value="" disabled>
             Sélectionner
           </option>
@@ -173,28 +173,24 @@ export function QualificationForm() {
       </FormField>
 
       <FormField label="Message" htmlFor="message">
-        <textarea
-          id="message"
-          name="message"
-          rows={3}
-          className={`${fieldClass} resize-none`}
-          placeholder="Votre contexte en quelques lignes"
-        />
+        <textarea id="message" name="message" rows={3} className={`${inputClass} resize-none`} />
       </FormField>
 
       {error && (
-        <p className="border border-red-200 bg-red-50/80 px-4 py-3 text-sm text-red-800" role="alert">
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
           {error}
         </p>
       )}
 
-      <button type="submit" disabled={loading} className="btn-gold w-full py-4 disabled:opacity-50">
-        {loading ? "Envoi en cours…" : "Envoyer ma candidature"}
+      <button
+        type="submit"
+        disabled={loading}
+        className="btn-cta w-full justify-center disabled:opacity-60"
+      >
+        {loading ? "Envoi…" : "Envoyer ma candidature"}
       </button>
 
-      <p className="text-center text-[11px] uppercase tracking-wider text-muted">
-        Données traitées de manière confidentielle
-      </p>
+      <p className="text-center text-xs text-brand-muted">Données traitées de manière confidentielle.</p>
     </form>
   );
 }
@@ -210,7 +206,7 @@ function FormField({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="label-chic">
+      <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-brand-text">
         {label}
       </label>
       {children}

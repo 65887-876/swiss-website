@@ -2,57 +2,83 @@ import { Header } from "@/components/Header";
 import { QualificationForm } from "@/components/QualificationForm";
 import { StickyCta } from "@/components/StickyCta";
 
-const pillars = [
+const trustStats = [
+  { value: "120+", label: "Dirigeants accompagnés" },
+  { value: "3", label: "Experts dédiés" },
+  { value: "48h", label: "Délai de réponse" },
+];
+
+const pains = [
+  "Vous êtes pris dans l'opérationnel et reportez les décisions stratégiques.",
+  "Vous manquez de recul pour prioriser croissance, pivot ou transmission.",
+  "Vous voulez un conseil exigeant, pas un rapport de plus.",
+];
+
+const solutions = [
   {
-    n: "01",
-    title: "Trois experts",
-    body: "Stratégie, opérations, finance — et un profil sélectionné pour votre secteur.",
+    title: "Processus & opérations",
+    text: "Optimisez vos flux et gagnez en efficacité sans perdre en agilité.",
+    icon: "◆",
   },
   {
-    n: "02",
-    title: "Rythme maîtrisé",
-    body: "Diagnostic annuel, quatre sessions Advisory Board, coaching entre les rendez-vous.",
+    title: "Performance financière",
+    text: "Sécurisez vos indicateurs et anticipez les mouvements du marché.",
+    icon: "◇",
   },
   {
-    n: "03",
-    title: "Exclusivité",
-    body: "Sept entreprises simultanées. Une seule par domaine. Accompagnement sans compromis.",
+    title: "Technologie",
+    text: "Restez compétitif face à l'évolution technologique de votre secteur.",
+    icon: "○",
   },
 ];
 
 const steps = [
-  { n: "I", t: "Candidature", d: "Formulaire de qualification — nous vérifions l'adéquation avec le programme." },
-  { n: "II", t: "Échange privé", d: "30 minutes, confidentiel, pour aligner attentes et enjeux." },
-  { n: "III", t: "Lancement", d: "Diagnostic, équipe d'experts, calendrier des sessions." },
+  { n: "1", title: "Candidature", desc: "Formulaire de qualification — nous vérifions l'adéquation." },
+  { n: "2", title: "Échange 30 min", desc: "Appel confidentiel, sans engagement." },
+  { n: "3", title: "Démarrage", desc: "Diagnostic, experts assignés, calendrier des sessions." },
+];
+
+const missionBlocks = [
+  {
+    id: "mission",
+    title: "Mission",
+    body: "Accompagner les dirigeants submergés par le quotidien pour franchir une nouvelle étape.",
+  },
+  {
+    id: "cible",
+    title: "Profil",
+    body: "Chefs d'entreprise en Suisse — CA ≥ CHF 500'000.- / an.",
+  },
+  {
+    id: "accompagnement",
+    title: "Format",
+    list: ["3 experts", "1 diagnostic / an", "4 Advisory Boards / an", "100 % visio"],
+  },
+  {
+    id: "experts",
+    title: "Experts",
+    list: ["Patrick Grobéty", "Eric Fankhauser", "+ 1 expert sectoriel"],
+  },
+  {
+    id: "conditions",
+    title: "Conditions",
+    list: ["7 entreprises max.", "12 mois minimum", "CHF 2'000.- / mois"],
+  },
 ];
 
 const faqs = [
-  { q: "Profil recherché", a: "Dirigeants en Suisse, CA ≥ CHF 500'000, engagement 12 mois." },
-  { q: "Places", a: "7 entreprises maximum, une par secteur d'activité." },
-  { q: "Investissement", a: "CHF 2'000 / mois — sessions intégralement en visioconférence." },
-  { q: "Réponse", a: "Sous 48 h ouvrées après votre candidature." },
-];
-
-const tickerItems = [
-  "120+ dirigeants accompagnés",
-  "Patrick Grobéty",
-  "Eric Fankhauser",
-  "Cottens · Suisse",
-  "Stratégie sur mesure",
-  "Advisory Board exclusif",
-];
-
-const experts = [
-  { name: "Patrick Grobéty", role: "Stratégie & croissance" },
-  { name: "Eric Fankhauser", role: "Opérations & finance" },
-  { name: "Expert dédié", role: "Profil sectoriel sur mesure" },
-];
-
-const stats: [string, string][] = [
-  ["Experts dédiés", "3"],
-  ["Sessions / an", "5"],
-  ["Engagement", "12 mois"],
-  ["Mensualité", "CHF 2'000"],
+  {
+    q: "Pourquoi seulement 7 entreprises ?",
+    a: "Pour garantir un accompagnement exclusif et un conseil réellement personnalisé.",
+  },
+  {
+    q: "Et si je n'ai pas encore CHF 500k de CA ?",
+    a: "Le programme cible ce seuil ; nous pouvons vous orienter vers une autre offre si besoin.",
+  },
+  {
+    q: "Que se passe-t-il après le formulaire ?",
+    a: "Analyse sous 48 h ouvrées, puis un échange de 30 minutes si votre profil correspond.",
+  },
 ];
 
 export default function Home() {
@@ -61,198 +87,312 @@ export default function Home() {
       <Header />
       <StickyCta />
 
-      <main className="pb-28 lg:pb-0">
-        <section className="grain mesh-hero relative min-h-[100svh] overflow-hidden text-white">
-          <div className="pointer-events-none absolute -right-32 top-1/4 h-[420px] w-[420px] rounded-full bg-gold/10 blur-3xl" />
-          <div className="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
+      <main className="pb-24 lg:pb-0">
+        {/* HERO */}
+        <section id="accueil" className="relative overflow-hidden bg-brand-gradient section-pad pt-28 sm:pt-36">
+          <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+          <div className="glow-orb -left-20 top-20 h-72 w-72 bg-brand-1/40" />
+          <div className="glow-orb right-0 top-1/3 h-96 w-96 bg-brand-0/30" />
 
-          <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-6 pb-20 pt-32 lg:min-h-[100svh] lg:px-10 lg:pb-28 lg:pt-40">
-            <div className="fade-up grid gap-16 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
-                  Genève · Suisse romande
-                </p>
-                <h1 className="mt-6 font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-[5.25rem]">
-                  Clarté stratégique pour dirigeants qui n&apos;ont plus de temps à perdre.
-                </h1>
-                <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60 lg:text-lg">
-                  L&apos;opérationnel occupe toute la scène. Nous réunissons trois experts autour de votre
-                  table pour prioriser, décider et accélérer la prochaine étape de votre entreprise.
-                </p>
-                <div className="mt-10 flex flex-wrap items-center gap-4">
-                  <a href="#candidature" className="btn-gold">
-                    Candidater au programme
-                  </a>
-                  <a href="#programme" className="btn-ghost-light">
-                    Découvrir le parcours
-                  </a>
-                </div>
+          <div className="section-container relative grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full border border-brand-violet/30 bg-brand-violet/10 px-4 py-1.5 text-sm font-medium text-brand-violet">
+                <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />
+                + 120 entrepreneurs accompagnés en Suisse
+              </p>
+              <h1 className="section-title mt-6">
+                Passez à la <span className="text-brand-violet">prochaine étape</span> de votre entreprise
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+                Trois experts dédiés, sessions structurées, décisions plus claires. Le programme pensé pour
+                les dirigeants qui n&apos;ont plus de temps à perdre.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <a href="#candidature" className="btn-cta">
+                  Réserver mon échange gratuit
+                </a>
+                <a href="#programme" className="btn-outline">
+                  Voir le programme
+                </a>
               </div>
-              <div className="lg:col-span-5">
-                <div className="glass rounded-2xl p-8 lg:p-10">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
-                    Offre 2026
-                  </p>
-                  <ul className="mt-8 space-y-6">
-                    {stats.map(([label, value]) => (
-                      <li key={label} className="flex items-end justify-between border-b border-white/10 pb-4">
-                        <span className="text-sm text-white/55">{label}</span>
-                        <span className="font-serif text-2xl text-gold">{value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+                {trustStats.map((s) => (
+                  <div key={s.label}>
+                    <p className="text-2xl font-bold text-white sm:text-3xl">{s.value}</p>
+                    <p className="mt-1 text-xs text-white/50 sm:text-sm">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="card-offer">
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-cta">Offre limitée</p>
+                <p className="mt-2 text-3xl font-bold">7 places ouvertes</p>
+                <p className="mt-1 text-sm text-white/60">Une entreprise par secteur d&apos;activité</p>
+                <ul className="mt-8 space-y-3 text-sm text-white/80">
+                  <li className="flex gap-3">
+                    <Check /> Sessions Advisory Board sur mesure
+                  </li>
+                  <li className="flex gap-3">
+                    <Check /> Patrick Grobéty & Eric Fankhauser
+                  </li>
+                  <li className="flex gap-3">
+                    <Check /> CHF 2&apos;000.- / mois · 12 mois
+                  </li>
+                </ul>
+                <a href="#candidature" className="btn-primary mt-8 w-full text-center text-sm">
+                  Vérifier mon éligibilité
+                </a>
+                <p className="mt-4 text-center text-xs text-white/45">Réponse sous 48 h · confidentiel</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="overflow-hidden border-y border-line bg-charcoal py-3.5" aria-hidden>
-          <div className="ticker flex w-max gap-16 whitespace-nowrap px-4">
-            {[0, 1].map((copy) => (
-              <span key={copy} className="flex items-center gap-16">
-                {tickerItems.map((item) => (
-                  <span
-                    key={`${copy}-${item}`}
-                    className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </span>
-            ))}
+        {/* PAIN */}
+        <section className="border-y border-line bg-brand-dark/80 section-pad">
+          <div className="section-container">
+            <p className="section-label">Vous vous reconnaissez ?</p>
+            <h2 className="section-title max-w-2xl">Le quotidien vous empêche de piloter la stratégie</h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {pains.map((p) => (
+                <div key={p} className="rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-sm leading-relaxed text-white/75">
+                  {p}
+                </div>
+              ))}
+            </div>
+            <a href="#candidature" className="btn-outline mt-10">
+              Je veux reprendre le contrôle
+            </a>
           </div>
         </section>
 
-        <section id="experience" className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="max-w-2xl font-serif text-4xl leading-tight text-ink lg:text-5xl">
-              L&apos;expérience Advisory Board, <span className="italic text-gold-rich">sans compromis</span>.
-            </h2>
-            <p className="max-w-sm text-sm leading-relaxed text-muted">
-              Pas de contenu générique : des sessions vivantes, un suivi exigeant, une équipe qui connaît
-              les réalités du marché suisse.
-            </p>
-          </div>
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-            {pillars.map((p) => (
-              <article
-                key={p.n}
-                className="group glass-light relative overflow-hidden rounded-2xl p-10 transition duration-500 hover:shadow-[0_32px_80px_rgba(12,12,13,0.08)]"
-              >
-                <span className="font-serif text-5xl text-gold/40 transition group-hover:text-gold-rich/60">
-                  {p.n}
-                </span>
-                <h3 className="mt-6 font-serif text-2xl text-ink">{p.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{p.body}</p>
-                <div className="mt-8 h-px w-12 bg-gold transition-all duration-500 group-hover:w-full" />
-              </article>
-            ))}
+        {/* STATS */}
+        <section id="contexte" className="section-pad">
+          <div className="section-container flex flex-col items-start justify-between gap-8 rounded-3xl border border-brand-violet/20 bg-gradient-to-r from-brand-purple/20 to-transparent p-8 sm:flex-row sm:items-center sm:p-12">
+            <div>
+              <p className="text-6xl font-bold text-brand-violet">
+                6<sup className="text-2xl">e</sup>
+              </p>
+              <p className="mt-1 text-xl font-semibold">rang mondial — Digital Platform Economy</p>
+              <p className="mt-2 max-w-md text-sm text-white/60">
+                La Suisse offre un terreau idéal pour structurer votre prochaine phase de croissance.
+              </p>
+            </div>
+            <a href="#candidature" className="btn-cta shrink-0">
+              Candidater maintenant
+            </a>
           </div>
         </section>
 
-        <section id="programme" className="bg-charcoal py-24 text-white lg:py-32">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">Programme</p>
-            <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight lg:text-5xl">
-              Un parcours structuré, pensé pour les dirigeants exigeants.
-            </h2>
-            <div className="mt-16 grid gap-px bg-white/10 lg:grid-cols-3">
+        {/* SOLUTIONS */}
+        <section id="solutions" className="bg-brand-gradient section-pad">
+          <div className="section-container">
+            <p className="section-label">Solutions</p>
+            <h2 className="section-title">Une cellule stratégique à votre service</h2>
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {solutions.map((s) => (
+                <article key={s.title} className="card-dark group">
+                  <span className="text-2xl text-brand-violet">{s.icon}</span>
+                  <h3 className="mt-4 text-xl font-semibold text-white">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">{s.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* STEPS */}
+        <section className="section-pad">
+          <div className="section-container">
+            <p className="section-label">Parcours candidat</p>
+            <h2 className="section-title">3 étapes pour rejoindre le programme</h2>
+            <div className="mt-12 grid gap-6 lg:grid-cols-3">
               {steps.map((s) => (
-                <div key={s.t} className="bg-charcoal-soft/80 p-10 lg:p-12">
-                  <span className="font-serif text-3xl text-gold">{s.n}</span>
-                  <h3 className="mt-6 font-serif text-2xl">{s.t}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/55">{s.d}</p>
+                <div key={s.n} className="relative rounded-2xl border border-white/10 bg-white/5 p-8">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-violet/20 text-lg font-bold text-brand-violet">
+                    {s.n}
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm text-white/60">{s.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="equipe" className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-          <div className="flex flex-col gap-16 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-serif text-4xl text-ink lg:text-5xl">Les experts</h2>
-            <p className="max-w-md text-sm leading-relaxed text-muted lg:text-base">
-              Une cellule stratégique dédiée, dirigée par Patrick Grobéty et Eric Fankhauser, complétée
-              par un expert choisi pour vos enjeux sectoriels.
-            </p>
+        {/* PROGRAMME */}
+        <section id="programme" className="scroll-mt-24 bg-white section-pad text-brand-text">
+          <div className="section-container">
+            <p className="section-label !text-brand-1">Programme</p>
+            <h2 className="section-title-dark">Tout en un coup d&apos;œil</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {missionBlocks.map((block) => (
+                <article key={block.id} id={block.id} className="card-light scroll-mt-28">
+                  <h3 className="font-semibold text-brand-purple">{block.title}</h3>
+                  {"body" in block && block.body && (
+                    <p className="mt-2 text-sm text-brand-muted">{block.body}</p>
+                  )}
+                  {"list" in block && block.list && (
+                    <ul className="mt-3 space-y-1.5 text-sm">
+                      {block.list.map((item) => (
+                        <li key={item} className="flex gap-2 text-brand-text">
+                          <span className="text-brand-violet">✓</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {experts.map((e) => (
-              <div key={e.name} className="rounded-2xl border border-line bg-paper p-8">
-                <div className="h-px w-full bg-gradient-to-r from-gold to-transparent" />
-                <p className="mt-8 font-serif text-3xl text-ink">{e.name}</p>
-                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-rich">
-                  {e.role}
-                </p>
-              </div>
-            ))}
+        </section>
+
+        {/* EXPERTS */}
+        <section id="experts" className="scroll-mt-24 bg-brand-gradient section-pad">
+          <div className="section-container">
+            <p className="section-label">Experts</p>
+            <h2 className="section-title">Les visages derrière votre conseil</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {[
+                { name: "Patrick Grobéty", role: "Stratégie & croissance", init: "PG" },
+                { name: "Eric Fankhauser", role: "Opérations & finance", init: "EF" },
+                { name: "Expert sectoriel", role: "Choisi pour vous", init: "+" },
+              ].map((e) => (
+                <div key={e.name} className="card-dark text-center">
+                  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-purple text-xl font-bold">
+                    {e.init}
+                  </div>
+                  <p className="mt-4 text-lg font-semibold">{e.name}</p>
+                  <p className="mt-1 text-sm text-brand-violet">{e.role}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <blockquote className="mt-20 max-w-3xl">
-            <p className="font-serif text-3xl leading-snug text-ink lg:text-4xl">
-              « Prendre des risques calculés pour résoudre des problèmes réels. »
-            </p>
-            <footer className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-              Yves Daccord
+        </section>
+
+        {/* TÉMOIGNAGE */}
+        <section id="temoignage" className="border-y border-line section-pad">
+          <div className="section-container max-w-3xl text-center">
+            <p className="text-5xl text-brand-violet/40">&ldquo;</p>
+            <blockquote className="text-xl font-medium leading-relaxed text-white sm:text-2xl">
+              L&apos;entrepreneuriat, c&apos;est avant tout prendre des risques calculés pour apporter des
+              solutions innovantes à des problèmes réels.
+            </blockquote>
+            <footer className="mt-6">
+              <p className="font-semibold">Yves Daccord</p>
+              <p className="text-sm text-white/50">Ex-DG Croix-Rouge Internationale</p>
             </footer>
-          </blockquote>
+          </div>
         </section>
 
-        <section id="candidature" className="border-t border-line bg-paper-elevated py-24 lg:py-32">
-          <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-rich">
-                Candidature privée
-              </p>
-              <h2 className="mt-4 font-serif text-4xl text-ink lg:text-5xl">
-                Qualifions votre profil en quelques minutes.
+        {/* FAQ */}
+        <section className="bg-white section-pad text-brand-text">
+          <div className="section-container max-w-3xl">
+            <p className="section-label !text-brand-1">Objections</p>
+            <h2 className="section-title-dark">Questions fréquentes</h2>
+            <dl className="mt-8 space-y-6">
+              {faqs.map((f) => (
+                <div key={f.q} className="border-b border-brand-surface pb-6">
+                  <dt className="font-semibold">{f.q}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-brand-muted">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* CANDIDATURE — conversion focal point */}
+        <section id="candidature" className="scroll-mt-20 bg-brand-light section-pad">
+          <div className="section-container">
+            <div className="mb-12 text-center">
+              <p className="section-label !text-brand-cta">Dernière étape</p>
+              <h2 className="section-title-dark mx-auto max-w-2xl">
+                Qualifiez votre candidature en <span className="text-brand-purple">2 minutes</span>
               </h2>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-muted lg:text-base">
-                Échange confidentiel, réponse sous 48 h. Si le programme n&apos;est pas adapté, nous vous
-                orientons vers la meilleure option.
+              <p className="mx-auto mt-4 max-w-lg text-brand-muted">
+                Plus de formulaires perdus : chaque demande est lue par notre équipe. Places limitées à 7
+                entreprises.
               </p>
-              <ul className="mt-10 space-y-3 border-l-2 border-gold pl-6 text-sm text-ink-soft">
-                <li>Siège ou activité en Suisse</li>
-                <li>Chiffre d&apos;affaires ≥ CHF 500&apos;000</li>
-                <li>Engagement minimum 12 mois</li>
-              </ul>
             </div>
-            <div className="glass-light rounded-3xl p-8 sm:p-10 lg:p-12">
-              <QualificationForm />
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-6 pb-28 lg:px-10 lg:pb-32">
-          <h2 className="font-serif text-3xl text-ink lg:text-4xl">Informations</h2>
-          <dl className="mt-12 divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
-              <div key={f.q} className="grid gap-2 py-8 sm:grid-cols-12 sm:gap-8">
-                <dt className="font-serif text-xl text-ink sm:col-span-4">{f.q}</dt>
-                <dd className="text-sm leading-relaxed text-muted sm:col-span-8">{f.a}</dd>
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-5">
+                <FormIntro />
+                <a href="#candidature" className="btn-cta mt-8 hidden w-full justify-center lg:inline-flex">
+                  Commencer maintenant
+                </a>
               </div>
-            ))}
-          </dl>
-        </section>
-      </main>
-
-      <footer className="border-t border-line bg-charcoal py-16 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
-          <div>
-            <p className="font-serif text-2xl">
-              The Advisory <span className="italic text-gold">Board</span>
-            </p>
-            <p className="mt-3 text-sm text-white/45">Accompagnement stratégique · Suisse</p>
+              <div className="form-shell lg:col-span-7">
+                <QualificationForm />
+              </div>
+            </div>
           </div>
-          <div className="text-right text-sm text-white/55">
-            <p>Rte de la Croix 10</p>
-            <p>CH-1741 Cottens</p>
-            <a href="mailto:contact@advisoryboard.ch" className="mt-4 inline-block text-gold hover:text-white">
+        </section>
+
+        {/* FINAL CTA */}
+        <section className="bg-brand-gradient section-pad">
+          <div className="section-container text-center">
+            <h2 className="section-title mx-auto max-w-2xl">
+              Prêt à clarifier votre stratégie avec trois experts ?
+            </h2>
+            <a href="#candidature" className="btn-cta mt-8">
+              Je candidate au programme
+            </a>
+          </div>
+        </section>
+
+        <section id="contact" className="bg-white section-pad">
+          <div className="section-container flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-semibold text-brand-text">The Advisory Board</p>
+              <p className="mt-1 text-sm text-brand-muted">Rte de la Croix 10 · CH-1741 Cottens</p>
+            </div>
+            <a href="mailto:contact@advisoryboard.ch" className="font-medium text-brand-0 hover:text-brand-1">
               contact@advisoryboard.ch
             </a>
           </div>
-        </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-line py-8 text-center text-sm text-white/40">
+        © {new Date().getFullYear()} The Advisory Board · Suisse
       </footer>
     </>
+  );
+}
+
+function Check() {
+  return (
+    <svg className="mt-0.5 h-5 w-5 shrink-0 text-brand-violet" fill="currentColor" viewBox="0 0 20 20">
+      <path
+        fillRule="evenodd"
+        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+function FormIntro() {
+  return (
+    <div className="space-y-6">
+      {[
+        { title: "Confidentiel", desc: "Vos données ne sont jamais partagées." },
+        { title: "48 h", desc: "Réponse garantie en jours ouvrés." },
+        { title: "Sans pression", desc: "Échange sans engagement à cette étape." },
+      ].map((item) => (
+        <div key={item.title} className="flex gap-4 rounded-xl border border-brand-surface bg-white p-4">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light text-sm font-bold text-brand-purple">
+            ✓
+          </span>
+          <div>
+            <p className="font-semibold text-brand-text">{item.title}</p>
+            <p className="text-sm text-brand-muted">{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

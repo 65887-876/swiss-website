@@ -1,20 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "#experience", label: "Expérience" },
+  { href: "#solutions", label: "Solutions" },
   { href: "#programme", label: "Programme" },
-  { href: "#equipe", label: "Experts" },
+  { href: "#experts", label: "Experts" },
+  { href: "#conditions", label: "Conditions" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [light, setLight] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setLight(window.scrollY > 520);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -22,29 +26,31 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-500 ${
-        scrolled
-          ? "border-b border-line bg-paper/85 shadow-sm backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+        light
+          ? "border-b border-brand-surface bg-white/95 shadow-sm backdrop-blur-md"
+          : "border-b border-transparent bg-brand-dark/40 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5 lg:px-10">
-        <Link
-          href="/"
-          className={`font-serif text-xl tracking-[0.02em] transition lg:text-2xl ${
-            scrolled ? "text-ink" : "text-white"
-          }`}
-        >
-          The Advisory <span className="italic text-gold">Board</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
+        <Link href="/" className="shrink-0">
+          <Image
+            src="https://www.advisoryboard.ch/wp-content/uploads/2025/01/logo-light-768x231.png"
+            alt="The Advisory Board"
+            width={150}
+            height={45}
+            className="h-9 w-auto sm:h-10"
+            priority
+          />
         </Link>
 
-        <nav className="hidden items-center gap-10 lg:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className={`text-[13px] font-medium uppercase tracking-[0.12em] transition ${
-                scrolled ? "text-ink-soft hover:text-ink" : "text-white/70 hover:text-white"
+              className={`text-sm font-medium transition ${
+                light ? "text-brand-text hover:text-brand-0" : "text-white/85 hover:text-white"
               }`}
             >
               {l.label}
@@ -52,23 +58,23 @@ export function Header() {
           ))}
           <a
             href="#candidature"
-            className={`rounded-full px-6 py-2.5 text-[13px] font-semibold uppercase tracking-wider transition ${
-              scrolled
-                ? "bg-charcoal text-paper hover:bg-charcoal-soft"
-                : "bg-white text-charcoal hover:bg-gold"
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+              light
+                ? "bg-brand-cta text-white hover:brightness-110"
+                : "bg-white text-black hover:bg-brand-cta hover:text-white"
             }`}
           >
-            Candidater
+            Candidater — 7 places
           </a>
         </nav>
 
         <button
           type="button"
-          className={`p-2 lg:hidden ${scrolled ? "text-ink" : "text-white"}`}
+          className={`rounded-lg p-2 lg:hidden ${light ? "text-brand-text" : "text-white"}`}
           aria-label="Menu"
           onClick={() => setOpen(!open)}
         >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.25}>
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             {open ? (
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             ) : (
@@ -79,12 +85,12 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-line bg-paper px-6 py-5 lg:hidden">
+        <div className={`border-t px-5 py-4 lg:hidden ${light ? "border-brand-surface bg-white" : "border-line bg-brand-dark"}`}>
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="block py-2.5 text-sm font-medium uppercase tracking-widest text-ink-soft"
+              className={`block py-2.5 text-sm font-medium ${light ? "text-brand-text" : "text-white"}`}
               onClick={() => setOpen(false)}
             >
               {l.label}
@@ -92,7 +98,7 @@ export function Header() {
           ))}
           <a
             href="#candidature"
-            className="mt-4 block rounded-full bg-charcoal py-3.5 text-center text-sm font-semibold text-paper"
+            className="mt-3 block rounded-full bg-brand-cta py-3 text-center text-sm font-semibold text-white"
             onClick={() => setOpen(false)}
           >
             Candidater

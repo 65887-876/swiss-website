@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "The Advisory Board | Stratégie pour dirigeants suisses",
+  title: "The Advisory Board | Accompagnement stratégique",
   description:
-    "Trois experts, un conseil dédié, des décisions plus claires. Programme exclusif pour chefs d'entreprise en Suisse.",
+    "Accompagnement stratégique pour la croissance de votre entreprise. +120 entrepreneurs accompagnés en Suisse.",
   openGraph: {
     title: "The Advisory Board",
-    description: "Accompagnement stratégique — 120+ entrepreneurs en Suisse.",
+    description: "Conseils stratégiques sur mesure pour chefs d'entreprise suisses.",
     locale: "fr_CH",
     type: "website",
   },
@@ -33,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${manrope.variable} ${cormorant.variable} h-full`}>
+    <html lang="fr" className={`${dmSans.variable} h-full`}>
       <body className="min-h-full font-sans">{children}</body>
     </html>
   );

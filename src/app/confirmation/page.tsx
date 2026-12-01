@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { LeadPayload } from "@/components/QualificationForm";
@@ -19,29 +20,34 @@ export default function ConfirmationPage() {
   const firstName = lead?.firstName ?? "vous";
 
   return (
-    <div className="grain mesh-hero flex min-h-screen flex-col text-white">
-      <header className="px-6 py-8 text-center lg:px-10">
-        <Link href="/" className="font-serif text-2xl">
-          The Advisory <span className="italic text-gold">Board</span>
+    <div className="bg-brand-gradient flex min-h-screen flex-col">
+      <header className="px-6 py-6 text-center">
+        <Link href="/">
+          <Image
+            src="https://www.advisoryboard.ch/wp-content/uploads/2025/01/logo-light-768x231.png"
+            alt="The Advisory Board"
+            width={160}
+            height={48}
+            className="mx-auto h-10 w-auto"
+          />
         </Link>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-6 py-16">
-        <div className="glass w-full max-w-lg rounded-3xl p-10 text-center sm:p-14">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">Confirmé</p>
-          <h1 className="mt-4 font-serif text-4xl">Merci, {firstName}.</h1>
-          <p className="mt-5 text-sm leading-relaxed text-white/60">
-            Votre candidature est enregistrée. Notre équipe vous contacte sous{" "}
-            <span className="text-white">48 h ouvrées</span>
+      <main className="flex flex-1 items-center justify-center px-5 py-12">
+        <div className="card-dark w-full max-w-lg p-10 text-center">
+          <p className="text-sm font-semibold text-brand-violet">Confirmation</p>
+          <h1 className="mt-3 text-3xl font-semibold text-white">Merci, {firstName}</h1>
+          <p className="mt-4 text-sm leading-relaxed text-white/70">
+            Votre candidature a bien été enregistrée. Nous vous recontactons sous 48 h ouvrées
             {lead?.email ? (
               <>
                 {" "}
-                à <span className="text-gold">{lead.email}</span>
+                à <span className="text-brand-violet">{lead.email}</span>
               </>
             ) : null}
             .
           </p>
-          <Link href="/" className="btn-gold mt-10 w-full py-3.5">
+          <Link href="/" className="btn-primary mt-8 w-full justify-center text-sm">
             Retour à l&apos;accueil
           </Link>
         </div>
